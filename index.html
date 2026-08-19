@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#050607">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Night Shift">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="styles.css">
+<title>Night Shift — 5 Nights</title>
+</head>
+<body>
+<div id="app">
+  <section id="menu" class="screen active">
+    <div class="menu-bg"></div><div class="noise"></div>
+    <div class="menu-card">
+      <div class="eyebrow">ORIGINAL 2D SURVIVAL HORROR</div>
+      <h1>NIGHT SHIFT</h1>
+      <div class="subtitle">FIVE NIGHTS</div>
+      <div class="menu-actions">
+        <button id="newGame" class="primary">НОВАЯ ИГРА</button>
+        <button id="continueGame">ПРОДОЛЖИТЬ <span id="continueNight"></span></button>
+        <button id="howBtn">КАК ИГРАТЬ</button>
+      </div>
+      <div class="menu-foot">Наушники рекомендуются · горизонтальный режим iPhone</div>
+    </div>
+  </section>
+
+  <section id="game" class="screen">
+    <div id="office" class="office">
+      <div class="office-wall"></div>
+      <div class="doorway left"><div class="door-panel" id="leftDoorPanel"></div><div class="threat" id="leftThreat"></div></div>
+      <div class="doorway right"><div class="door-panel" id="rightDoorPanel"></div><div class="threat" id="rightThreat"></div></div>
+      <div class="vent-hole"><div class="threat vent-threat" id="ventThreat"></div></div>
+      <div class="desk"><div class="desk-fan">✣</div><div class="desk-monitor"><div class="monitor-glow">NO SIGNAL</div></div><div class="paper"></div></div>
+      <div class="office-vignette"></div><div class="noise"></div>
+
+      <header class="hud">
+        <div><b id="nightLabel">NIGHT 1</b><span id="timeLabel">12 AM</span></div>
+        <div class="powerbox"><span>POWER</span><b id="powerLabel">100%</b><div class="usage"><i></i><i></i><i></i><i></i><i></i></div></div>
+      </header>
+
+      <div class="controls left-controls">
+        <button id="leftLight" class="light-btn"><span>LIGHT</span></button>
+        <button id="leftDoor" class="door-btn"><span>DOOR</span></button>
+      </div>
+      <div class="controls right-controls">
+        <button id="rightLight" class="light-btn"><span>LIGHT</span></button>
+        <button id="rightDoor" class="door-btn"><span>DOOR</span></button>
+      </div>
+      <button id="ventBtn" class="vent-btn">VENT <span>OPEN</span></button>
+      <button id="cameraToggle" class="camera-toggle"><span>▲</span> CAMERAS</button>
+      <div id="message" class="message"></div>
+    </div>
+
+    <div id="cameraView" class="camera-view hidden">
+      <img id="camBg" src="cam01.jpg" alt="">
+      <div id="enemyLayer" class="enemy-layer"></div>
+      <div class="scanlines"></div><div class="cam-static"></div><div class="cam-vignette"></div>
+      <div class="cam-top"><b id="camTitle">CAM 01 — MAIN HALL</b><span id="camClock">12:00:00 AM</span></div>
+      <div class="cam-signal">SIGNAL <b id="signalText">92%</b></div>
+      <div class="map" id="camMap">
+        <button data-cam="CAM01" class="selected">01</button><button data-cam="CAM02">02</button><button data-cam="CAM03">03</button><button data-cam="CAM04">04</button>
+        <button data-cam="CAM05">05</button><button data-cam="CAM06">06</button><button data-cam="CAM07">07</button><button data-cam="CAM08">08</button>
+        <div class="you">YOU</div>
+      </div>
+      <button id="cameraClose" class="camera-close">▼ CLOSE MONITOR</button>
+    </div>
+
+    <div id="jumpscare" class="jumpscare hidden"><div class="jump-noise"></div><img id="jumpEnemy" src="janitor.png" alt=""><div class="jump-flash"></div></div>
+  </section>
+
+  <section id="overlay" class="overlay hidden">
+    <div class="overlay-card">
+      <div id="overlaySmall" class="eyebrow"></div>
+      <h2 id="overlayTitle"></h2>
+      <p id="overlayText"></p>
+      <button id="overlayButton" class="primary"></button>
+      <button id="overlayMenu">В МЕНЮ</button>
+    </div>
+  </section>
+
+  <section id="how" class="overlay hidden">
+    <div class="overlay-card how-card"><div class="eyebrow">КАК ИГРАТЬ</div><h2>Переживи смену до 6 AM</h2>
+      <p><b>CAMERAS</b> — следи, где находятся враги. Они действительно переходят по маршрутам между камерами.</p>
+      <p><b>DOOR / LIGHT</b> — проверяй коридоры и закрывай нужную дверь только перед атакой: закрытые двери быстро едят энергию.</p>
+      <p><b>VENT</b> — ползучий враг идёт через CAM 03 → CAM 08 → вентиляцию. Закрытая вентиляция отбивает атаку.</p>
+      <p>В скримере используется <b>тот же PNG персонажа</b>, который был на камерах — подмена врага невозможна.</p>
+      <button id="howClose" class="primary">ПОНЯТНО</button>
+    </div>
+  </section>
+</div>
+<script src="game.js"></script>
+</body></html>
