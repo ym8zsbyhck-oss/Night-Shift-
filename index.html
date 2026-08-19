@@ -62,10 +62,26 @@
       <div class="scanlines"></div><div class="cam-static"></div><div class="cam-vignette"></div>
       <div class="cam-top"><b id="camTitle">CAM 01 — MAIN HALL</b><span id="camClock">12:00:00 AM</span></div>
       <div class="cam-signal">SIGNAL <b id="signalText">92%</b></div>
-      <div class="map" id="camMap">
-        <button data-cam="CAM01" class="selected">01</button><button data-cam="CAM02">02</button><button data-cam="CAM03">03</button><button data-cam="CAM04">04</button>
-        <button data-cam="CAM05">05</button><button data-cam="CAM06">06</button><button data-cam="CAM07">07</button><button data-cam="CAM08">08</button>
-        <div class="you">YOU</div>
+      <div class="cam-distance" id="camDistance">DISTANCE — MID</div>
+      <div class="map map-layout" id="camMap" aria-label="Camera map">
+        <div class="map-title">CAMERA MAP</div>
+        <div class="map-scale"><span>FAR</span><span>MID</span><span>NEAR</span></div>
+        <svg class="map-lines" viewBox="0 0 300 220" aria-hidden="true">
+          <path d="M150 32 L150 75"/><path d="M150 75 L88 115"/><path d="M150 75 L212 115"/>
+          <path d="M88 115 L88 158"/><path d="M212 115 L212 158"/>
+          <path d="M50 42 L50 125"/><path d="M50 125 L112 190"/>
+          <path d="M88 158 L132 198"/><path d="M212 158 L168 198"/>
+          <path d="M150 32 L50 42"/>
+        </svg>
+        <button data-cam="CAM06" class="cam-node cam06"><b>06</b><small>BACK</small></button>
+        <button data-cam="CAM03" class="cam-node cam03"><b>03</b><small>MAINT</small></button>
+        <button data-cam="CAM01" class="cam-node cam01 selected"><b>01</b><small>HALL</small></button>
+        <button data-cam="CAM02" class="cam-node cam02"><b>02</b><small>STORE</small></button>
+        <button data-cam="CAM07" class="cam-node cam07"><b>07</b><small>KITCH</small></button>
+        <button data-cam="CAM08" class="cam-node cam08"><b>08</b><small>VENT</small></button>
+        <button data-cam="CAM04" class="cam-node cam04"><b>04</b><small>WEST</small></button>
+        <button data-cam="CAM05" class="cam-node cam05"><b>05</b><small>EAST</small></button>
+        <div class="you"><span>YOU</span><small>OFFICE</small></div>
       </div>
       <button id="cameraClose" class="camera-close">▼ CLOSE MONITOR</button>
     </div>
@@ -85,8 +101,8 @@
 
   <section id="how" class="overlay hidden">
     <div class="overlay-card how-card"><div class="eyebrow">КАК ИГРАТЬ</div><h2>Переживи смену до 6 AM</h2>
-      <p><b>CAMERAS</b> — следи, где находятся враги. Они действительно переходят по маршрутам между камерами.</p>
-      <p><b>DOOR / LIGHT</b> — проверяй коридоры и закрывай нужную дверь только перед атакой: закрытые двери быстро едят энергию.</p>
+      <p><b>CAMERAS</b> — карта теперь построена как реальная схема здания: верхние камеры дальше от офиса, нижние ближе. Следи за маршрутом врага к YOU.</p>
+      <p><b>DOOR / LIGHT</b> — проверяй коридоры и закрывай нужную дверь только перед атакой. Постоянно закрытая дверь гарантированно съест питание до 6 AM.</p>
       <p><b>VENT</b> — ползучий враг идёт через CAM 03 → CAM 08 → вентиляцию. Закрытая вентиляция отбивает атаку.</p>
       <p>В скримере используется <b>тот же PNG персонажа</b>, который был на камерах — подмена врага невозможна.</p>
       <button id="howClose" class="primary">ПОНЯТНО</button>
